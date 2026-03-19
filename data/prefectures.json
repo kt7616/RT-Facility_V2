@@ -1,0 +1,284 @@
+[
+  {
+    "code": "01",
+    "name": "北海道",
+    "name_en": "hokkaido",
+    "dir_name": "01_hokkaido"
+  },
+  {
+    "code": "02",
+    "name": "青森県",
+    "name_en": "aomori",
+    "dir_name": "02_aomori"
+  },
+  {
+    "code": "03",
+    "name": "岩手県",
+    "name_en": "iwate",
+    "dir_name": "03_iwate"
+  },
+  {
+    "code": "04",
+    "name": "宮城県",
+    "name_en": "miyagi",
+    "dir_name": "04_miyagi"
+  },
+  {
+    "code": "05",
+    "name": "秋田県",
+    "name_en": "akita",
+    "dir_name": "05_akita"
+  },
+  {
+    "code": "06",
+    "name": "山形県",
+    "name_en": "yamagata",
+    "dir_name": "06_yamagata"
+  },
+  {
+    "code": "07",
+    "name": "福島県",
+    "name_en": "fukushima",
+    "dir_name": "07_fukushima"
+  },
+  {
+    "code": "08",
+    "name": "茨城県",
+    "name_en": "ibaraki",
+    "dir_name": "08_ibaraki"
+  },
+  {
+    "code": "09",
+    "name": "栃木県",
+    "name_en": "tochigi",
+    "dir_name": "09_tochigi"
+  },
+  {
+    "code": "10",
+    "name": "群馬県",
+    "name_en": "gunma",
+    "dir_name": "10_gunma"
+  },
+  {
+    "code": "11",
+    "name": "埼玉県",
+    "name_en": "saitama",
+    "dir_name": "11_saitama"
+  },
+  {
+    "code": "12",
+    "name": "千葉県",
+    "name_en": "chiba",
+    "dir_name": "12_chiba"
+  },
+  {
+    "code": "13",
+    "name": "東京都",
+    "name_en": "tokyo",
+    "dir_name": "13_tokyo"
+  },
+  {
+    "code": "14",
+    "name": "神奈川県",
+    "name_en": "kanagawa",
+    "dir_name": "14_kanagawa"
+  },
+  {
+    "code": "15",
+    "name": "新潟県",
+    "name_en": "niigata",
+    "dir_name": "15_niigata"
+  },
+  {
+    "code": "16",
+    "name": "富山県",
+    "name_en": "toyama",
+    "dir_name": "16_toyama"
+  },
+  {
+    "code": "17",
+    "name": "石川県",
+    "name_en": "ishikawa",
+    "dir_name": "17_ishikawa"
+  },
+  {
+    "code": "18",
+    "name": "福井県",
+    "name_en": "fukui",
+    "dir_name": "18_fukui"
+  },
+  {
+    "code": "19",
+    "name": "山梨県",
+    "name_en": "yamanashi",
+    "dir_name": "19_yamanashi"
+  },
+  {
+    "code": "20",
+    "name": "長野県",
+    "name_en": "nagano",
+    "dir_name": "20_nagano"
+  },
+  {
+    "code": "21",
+    "name": "岐阜県",
+    "name_en": "gifu",
+    "dir_name": "21_gifu"
+  },
+  {
+    "code": "22",
+    "name": "静岡県",
+    "name_en": "shizuoka",
+    "dir_name": "22_shizuoka"
+  },
+  {
+    "code": "23",
+    "name": "愛知県",
+    "name_en": "aichi",
+    "dir_name": "23_aichi"
+  },
+  {
+    "code": "24",
+    "name": "三重県",
+    "name_en": "mie",
+    "dir_name": "24_mie"
+  },
+  {
+    "code": "25",
+    "name": "滋賀県",
+    "name_en": "shiga",
+    "dir_name": "25_shiga"
+  },
+  {
+    "code": "26",
+    "name": "京都府",
+    "name_en": "kyoto",
+    "dir_name": "26_kyoto"
+  },
+  {
+    "code": "27",
+    "name": "大阪府",
+    "name_en": "osaka",
+    "dir_name": "27_osaka"
+  },
+  {
+    "code": "28",
+    "name": "兵庫県",
+    "name_en": "hyogo",
+    "dir_name": "28_hyogo"
+  },
+  {
+    "code": "29",
+    "name": "奈良県",
+    "name_en": "nara",
+    "dir_name": "29_nara"
+  },
+  {
+    "code": "30",
+    "name": "和歌山県",
+    "name_en": "wakayama",
+    "dir_name": "30_wakayama"
+  },
+  {
+    "code": "31",
+    "name": "鳥取県",
+    "name_en": "tottori",
+    "dir_name": "31_tottori"
+  },
+  {
+    "code": "32",
+    "name": "島根県",
+    "name_en": "shimane",
+    "dir_name": "32_shimane"
+  },
+  {
+    "code": "33",
+    "name": "岡山県",
+    "name_en": "okayama",
+    "dir_name": "33_okayama"
+  },
+  {
+    "code": "34",
+    "name": "広島県",
+    "name_en": "hiroshima",
+    "dir_name": "34_hiroshima"
+  },
+  {
+    "code": "35",
+    "name": "山口県",
+    "name_en": "yamaguchi",
+    "dir_name": "35_yamaguchi"
+  },
+  {
+    "code": "36",
+    "name": "徳島県",
+    "name_en": "tokushima",
+    "dir_name": "36_tokushima"
+  },
+  {
+    "code": "37",
+    "name": "香川県",
+    "name_en": "kagawa",
+    "dir_name": "37_kagawa"
+  },
+  {
+    "code": "38",
+    "name": "愛媛県",
+    "name_en": "ehime",
+    "dir_name": "38_ehime"
+  },
+  {
+    "code": "39",
+    "name": "高知県",
+    "name_en": "kochi",
+    "dir_name": "39_kochi"
+  },
+  {
+    "code": "40",
+    "name": "福岡県",
+    "name_en": "fukuoka",
+    "dir_name": "40_fukuoka"
+  },
+  {
+    "code": "41",
+    "name": "佐賀県",
+    "name_en": "saga",
+    "dir_name": "41_saga"
+  },
+  {
+    "code": "42",
+    "name": "長崎県",
+    "name_en": "nagasaki",
+    "dir_name": "42_nagasaki"
+  },
+  {
+    "code": "43",
+    "name": "熊本県",
+    "name_en": "kumamoto",
+    "dir_name": "43_kumamoto"
+  },
+  {
+    "code": "44",
+    "name": "大分県",
+    "name_en": "oita",
+    "dir_name": "44_oita"
+  },
+  {
+    "code": "45",
+    "name": "宮崎県",
+    "name_en": "miyazaki",
+    "dir_name": "45_miyazaki"
+  },
+  {
+    "code": "46",
+    "name": "鹿児島県",
+    "name_en": "kagoshima",
+    "dir_name": "46_kagoshima"
+  },
+  {
+    "code": "47",
+    "name": "沖縄県",
+    "name_en": "okinawa",
+    "dir_name": "47_okinawa"
+  }
+]

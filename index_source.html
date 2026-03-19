@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>放射線治療施設マップ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+
+<!-- 免責事項モーダル -->
+<div class="modal-overlay" id="disclaimerModal">
+  <div class="modal-box">
+    <h2>ご利用にあたって</h2>
+    <div class="modal-section">
+      <h3>本アプリケーションについて</h3>
+      <p>本アプリケーションは個人が研究目的で作成したものであり、公的機関・医療機関が提供する公式の情報ではありません。掲載内容について、いかなる政府機関・医療機関等の承認・推奨を受けたものではなく、また内容の正確性を保証するものでもありません。</p>
+    </div>
+    <div class="modal-section">
+      <h3>データの性質と限界</h3>
+      <ul>
+        <li>表示される所要時間は、OpenStreetMap の道路ネットワークと OSRM による経路計算に基づく推計値です。実際の移動時間とは異なる場合があります。</li>
+        <li>施設の名称・位置情報はジオコーディング結果に基づくものであり、実際の所在地と異なる場合があります。</li>
+        <li>施設基準データは地方厚生局の届出受理名簿に基づきます。届出状況は随時変更されるため、最新の状況とは異なる場合があります。</li>
+        <li>DIRACデータはIAEA (International Atomic Energy Agency) のデータベースに基づきます。日本語施設名は自動変換によるものであり、正式名称と異なる場合があります。</li>
+        <li>データ取得・加工の各過程において誤りが含まれる可能性があります。重要な判断にご利用の際は、必ず原典データの確認をお願いいたします。</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <h3>使用データ・出典</h3>
+      <ul>
+        <li><b>施設基準:</b> 地方厚生局 施設基準届出受理医療機関名簿（令和8年1月1日〜3月1日現在、地域により異なる）</li>
+        <li><b>DIRAC:</b> <a href="https://dirac.iaea.org/" target="_blank">IAEA DIRAC</a> (2026年3月13日取得)</li>
+        <li><b>人口データ:</b> 令和2年国勢調査（総務省統計局）、<a href="https://www.e-stat.go.jp/" target="_blank">e-Stat</a></li>
+        <li><b>経路計算:</b> <a href="http://project-osrm.org/" target="_blank">OSRM</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap</a>（2026年3月17日時点のGeofabrikスナップショット）</li>
+        <li><b>行政境界:</b> <a href="https://gadm.org/" target="_blank">GADM</a> v4.1</li>
+        <li><b>ジオコーディング:</b> 国土地理院 / Nominatim</li>
+        <li><b>地図タイル:</b> <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a></li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <h3>免責事項</h3>
+      <p>本アプリケーションの利用は利用者自身の責任において行ってください。本アプリケーションの利用により生じたいかなる損害についても、作成者は一切の責任を負いません。</p>
+    </div>
+    <div class="modal-agree" id="agreeSection">
+      <label><input type="checkbox" id="agreeCheck"> 上記の内容を理解し、同意のうえ利用します</label>
+      <button id="agreeBtn">利用開始</button>
+    </div>
+    <div class="modal-agree hidden" id="closeSection">
+      <button class="enabled" id="closeBtn">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ヘッダー -->
+<div class="header">
+  <div class="header-left">
+    <h1>放射線治療施設マップ</h1>
+    <p>施設基準届出 + IAEA DIRAC データ統合 | OSRMによる走行時間 | 1kmメッシュ人口</p>
+  </div>
+  <div class="header-right">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="施設名・住所で検索...">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="header-buttons">
+      <button onclick="showDisclaimer()" title="データソース・免責事項">ℹ</button>
+    </div>
+  </div>
+</div>
+
+<!-- メインレイアウト -->
+<div class="container">
+  <div class="sidebar" id="sidebar">
+    <!-- JSで動的に生成 -->
+  </div>
+  <div class="main-panel">
+    <div class="map-area">
+      <div id="map">
+        <div class="loading-overlay" id="loadingOverlay">データ読み込み中...</div>
+      </div>
+    </div>
+    <div class="summary-resize-handle" id="summaryResizeHandle"></div>
+    <div class="summary-section" id="summarySection">
+      <div class="summary-header">
+        <h3>所要時間帯別の人口集計</h3>
+        <div class="summary-filter">
+          対象: <select id="summaryPrefSelect"></select>
+        </div>
+      </div>
+      <table class="summary-table" id="summaryTable">
+        <thead>
+          <tr>
+            <th>時間帯</th><th>メッシュ数</th><th>人口</th>
+            <th>構成比(%)</th><th>累積(%)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
