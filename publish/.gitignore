@@ -1,0 +1,6 @@
+# ビルド生成物。build-cloudflare-pages.mjs が site/ に 400MB 超をコピーするため追跡しない。
+# 生成手順は DEPLOY_CLOUDFLARE.md を参照（npm run build:cloudflare で再現できる）。
+cloudflare-pages/
+
+# wrangler のローカルキャッシュ
+.wrangler/

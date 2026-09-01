@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>放射線治療施設マップ - 閲覧登録</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+         background: #f2f4f7; display: flex; align-items: center; justify-content: center;
+         min-height: 100vh; margin: 0; padding: 24px 12px; }
+  .box { background: #fff; border: 1px solid #e2e5ea; border-radius: 12px;
+         box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 30px 34px; max-width: 430px; width: 100%; }
+  h1 { font-size: 17px; color: #2c3e50; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #5a6775; line-height: 1.7; margin: 0 0 18px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #2c3e50; margin: 12px 0 4px; }
+  label .req { color: #c0392b; font-weight: 400; font-size: 11px; margin-left: 4px; }
+  input[type=text], input[type=email] {
+    width: 100%; padding: 9px 10px; font-size: 14px;
+    border: 1px solid #d5d9e0; border-radius: 6px; background: #fff;
+  }
+  input:focus { outline: 2px solid rgba(37,99,235,0.25); border-color: #2563eb; }
+  .consent { display: flex; gap: 8px; align-items: flex-start; margin: 16px 0 6px;
+             font-size: 11.5px; color: #5a6775; line-height: 1.65; }
+  .consent input { margin-top: 2px; }
+  .consent a { color: #2563eb; }
+  .turnstile-slot { margin: 12px 0; min-height: 66px; border: 1px dashed #d5d9e0;
+                    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+                    font-size: 11px; color: #8a97a5; }
+  button { width: 100%; margin-top: 10px; padding: 11px; font-size: 14px; font-weight: 600;
+           color: #fff; background: #2563eb; border: none; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #1d4fd7; }
+  button:disabled { background: #9db4e8; cursor: default; }
+  .note { font-size: 10.5px; color: #8a97a5; line-height: 1.6; margin-top: 14px;
+          border-top: 1px solid #eef0f2; padding-top: 10px; }
+  /* ハニーポット（ボット対策・人間には見えない）
+     画面外配置（position:absolute; left:-9999px）はブラウザ/パスワードマネージャから
+     「見えている入力欄」と判定され自動入力の対象になる。実際に2026-07-26、この欄に
+     メールアドレスが自動入力されて正規の登録が黙って握り潰される事故が起きたため、
+     display:none で完全にレイアウトから外す（自動入力の対象外になる）。 */
+  .hp { display: none; }
+  /* 利用条件モーダル */
+  .terms-overlay { position: fixed; inset: 0; background: rgba(30,40,55,0.45);
+                   display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .terms-overlay.open { display: flex; }
+  .terms-box { background: #fff; border-radius: 12px; box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+               max-width: 560px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 24px 28px; }
+  .terms-box h2 { font-size: 15px; color: #2c3e50; margin: 0 0 12px; border-bottom: 2px solid #2c3e50; padding-bottom: 8px; }
+  .terms-box h3 { font-size: 13px; color: #2c3e50; margin: 16px 0 6px; }
+  .terms-box p, .terms-box li { font-size: 11.5px; color: #5a6775; line-height: 1.7; }
+  .terms-box ul { padding-left: 18px; margin: 4px 0; }
+  .terms-close { display: block; margin: 16px auto 0; padding: 8px 32px; font-size: 13px;
+                 font-weight: 600; color: #fff; background: #2563eb; border: none; border-radius: 6px; cursor: pointer; }
+  /* 軽量アニメーション */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .box { animation: fadeUp .3s ease; }
+  .terms-overlay.open { animation: fadeIn .2s ease; }
+  .terms-overlay.open .terms-box { animation: fadeUp .26s ease; }
+  button { transition: background .15s ease, transform .1s ease; }
+  button:active { transform: translateY(1px); }
+  input[type=text], input[type=email] { transition: border-color .15s ease, box-shadow .15s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>放射線治療施設マップ 閲覧登録</h1>
+  <p class="sub">
+    本サイトは限定公開です。以下をご登録いただくと、<b>閲覧用リンクをメールでお送りします</b>（有効期限30日・再発行可）。
+  </p>
+  <form method="POST" action="/api/register" id="regForm">
+    <label>ご氏名<span class="req">必須</span></label>
+    <input type="text" name="name" required maxlength="60" autocomplete="name" placeholder="山田 太郎">
+
+    <label>ご所属<span class="req">必須</span></label>
+    <input type="text" name="affiliation" required maxlength="100" autocomplete="organization"
+           placeholder="〇〇大学病院 放射線治療科">
+
+    <label>メールアドレス<span class="req">必須</span></label>
+    <input type="email" name="email" required maxlength="254" autocomplete="email"
+           placeholder="you@example.org">
+
+    <!-- 欄名も website / url 等の「パスワードマネージャが知っている名前」を避ける -->
+    <div class="hp" aria-hidden="true"><input type="text" name="contact_ref" tabindex="-1" autocomplete="off"></div>
+
+    <div class="consent">
+      <input type="checkbox" id="agree" required>
+      <span>
+        ご登録情報（氏名・所属・メールアドレス）およびアクセス情報を、アクセス管理・不正利用の検知・
+        利用状況の分析の目的で保持・利用することに同意します。詳細は
+        <a href="#" id="termsLink">「ご利用にあたって（利用条件）」</a>をご確認ください。
+      </span>
+    </div>
+
+    <!-- data-appearance="interaction-only": 非対話で検証が通る通常のケースではウィジェットを
+         一切表示しない。表示されると Turnstile 自身が出す「成功しました！」を登録完了と
+         誤解されるため（2026-07-26 指摘）。ボット疑いの訪問者にはチャレンジが出現する。 -->
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAD9LhuR2XTiOQKmA" data-language="ja" data-theme="light"
+         data-appearance="interaction-only"
+         data-callback="rtTurnstileOk" data-expired-callback="rtTurnstileGone" data-error-callback="rtTurnstileError"
+         style="margin:14px 0"></div>
+
+    <button type="submit">閲覧用リンクをメールで受け取る</button>
+  </form>
+  <p class="note">
+    ・メールが届かない場合は迷惑メールフォルダをご確認ください（送信元: noreply@rt-info.org）<br>
+    ・閲覧用リンクの第三者への共有・転送はご遠慮ください（利用条件に基づき失効・請求の対象となる場合があります）<br>
+    ・お問い合わせ: info@rt-info.org
+  </p>
+</div>
+
+<!-- 利用条件モーダル -->
+<div class="terms-overlay" id="termsOverlay">
+  <div class="terms-box">
+    <h2>ご利用にあたって（利用条件）</h2>
+    <h3>本サイトについて</h3>
+    <p>本サイトは個人が研究目的で作成したものであり、公的機関・医療機関が提供する公式の情報ではありません。掲載内容の正確性は保証されず、いかなる政府機関・医療機関等の承認・推奨を受けたものでもありません。表示される走行時間・施設情報・装置台数等は公開情報に基づく推計値であり、実際とは異なる場合があります。重要な判断には必ず原典データをご確認ください。</p>
+    <h3>利用者情報の取り扱い</h3>
+    <ul>
+      <li>ご登録情報（氏名・所属・メールアドレス）およびアクセス情報（IPアドレス、アクセス日時・閲覧内容等）は、アクセス管理、不正利用の検知、利用状況の分析（アクセス解析）の目的で保持・利用する場合があります。</li>
+      <li>取得した個人情報は上記目的の範囲内で適切に管理し、法令に基づく場合を除き第三者に提供しません。</li>
+      <li>個人情報の管理には合理的な安全管理措置を講じますが、作成者の故意によらない事故・攻撃等により情報の流出が生じた場合、作成者はその責任を負いかねます。</li>
+    </ul>
+    <h3>利用上の遵守事項</h3>
+    <ul>
+      <li>発行された閲覧用リンク等の認証情報は利用者本人の責任で管理し、第三者への貸与・譲渡・共有はしないでください。</li>
+      <li>認証情報の貸与や不適切な管理、不正アクセス、過度な自動取得（一括ダウンロード等）などにより、システムへの過剰負荷その他の損害が生じた場合、利用停止のほか、損害賠償等の必要な請求を行うことがあります。</li>
+      <li>掲載データを転載・再配布する場合は、各原典データの利用条件に従ってください。</li>
+      <li>本サイトは予告なく内容の変更、提供の中断・終了、アクセス権の失効を行う場合があります。</li>
+    </ul>
+    <h3>免責事項</h3>
+    <p>本サイトの利用は利用者自身の責任において行ってください。本サイトの利用により生じたいかなる損害についても、作成者は一切の責任を負いません。</p>
+    <button type="button" class="terms-close" id="termsClose">閉じる</button>
+  </div>
+</div>
+
+<script>
+  var overlay = document.getElementById("termsOverlay");
+  document.getElementById("termsLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    overlay.classList.add("open");
+  });
+  document.getElementById("termsClose").addEventListener("click", function () {
+    overlay.classList.remove("open");
+  });
+  overlay.addEventListener("click", function (e) {
+    if (e.target === overlay) overlay.classList.remove("open");
+  });
+
+  // 送信ボタンの状態管理。目的は2つ。
+  //  (1) ボット確認が終わるまで押させない。ウィジェットを隠しているので利用者は
+  //      検証中であることを目視できず、先に押すと「確認エラー」になってしまう。
+  //  (2) 二重送信の防止。Turnstileのトークンは使い捨てで、2回目の送信は必ず
+  //      「確認エラー（ボット確認に失敗）」になり、利用者には理由が分からない。
+  var regForm = document.getElementById("regForm");
+  var regBtn = regForm.querySelector("button[type=submit]");
+  var regBtnLabel = regBtn.textContent;
+  var turnstileReady = false;
+  var submitting = false;
+
+  function updateRegBtn() {
+    if (submitting) {
+      regBtn.disabled = true;
+      regBtn.textContent = "送信中…";
+      return;
+    }
+    regBtn.disabled = !turnstileReady;
+    regBtn.textContent = turnstileReady ? regBtnLabel : "確認中…";
+  }
+
+  // Turnstile から呼ばれるコールバック（api.js が参照するのでグローバルに置く）
+  window.rtTurnstileOk = function () { turnstileReady = true; updateRegBtn(); };
+  // 期限切れ。既定の refresh-expired="auto" で再取得され、再び rtTurnstileOk が呼ばれる
+  window.rtTurnstileGone = function () { turnstileReady = false; updateRegBtn(); };
+  // 検証自体が失敗したときは押せるようにする。サーバ側で明示的に「確認エラー」を
+  // 返させたほうが、押せないまま原因不明で放置されるより親切。
+  window.rtTurnstileError = function () { turnstileReady = true; updateRegBtn(); };
+
+  regForm.addEventListener("submit", function () {
+    // 送信処理が始まってから無効化する（同期的に無効化すると送信自体を妨げ得る）
+    submitting = true;
+    setTimeout(updateRegBtn, 0);
+  });
+  // 戻るボタンでキャッシュから復帰したときは送信中状態を解除する
+  window.addEventListener("pageshow", function () { submitting = false; updateRegBtn(); });
+
+  // 安全弁: Turnstileが読み込めない環境でもボタンが永久に押せないままにはしない
+  setTimeout(function () {
+    if (!turnstileReady && !submitting) { turnstileReady = true; updateRegBtn(); }
+  }, 15000);
+
+  updateRegBtn();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d15af58c95c64b029528ec85241f8b35"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

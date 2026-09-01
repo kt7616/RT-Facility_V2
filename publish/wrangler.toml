@@ -1,0 +1,7 @@
+name = "rt-facility-map"
+pages_build_output_dir = "site"
+compatibility_date = "2026-07-01"
+
+[[kv_namespaces]]
+binding = "AUTH_KV"
+id = "53e4693f28024eb79baa21c5222dd613"

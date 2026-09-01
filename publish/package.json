@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "build:cloudflare": "node build-cloudflare-pages.mjs",
+    "deploy:cloudflare": "npm run build:cloudflare && cd cloudflare-pages && npx wrangler pages deploy",
+    "dev:cloudflare": "npm run build:cloudflare && cd cloudflare-pages && npx wrangler pages dev site",
+    "secret:list": "npx wrangler pages secret list --project-name rt-facility-map"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

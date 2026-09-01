@@ -1,0 +1,5 @@
+# アプリはサブパスに分けている。末尾スラッシュが無いと style.css / app.js /
+# data/ の相対参照がサイト直下を指してしまうため揃える。
+/location    /location/    301
+/trend       /trend/       301
+/simulation  /simulation/  301
